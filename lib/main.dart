@@ -93,7 +93,7 @@ class _TelaInicialState extends State<TelaInicial> {
               'images/fotoPerfil.png',
               width: 120,
               height: 120,
-              fit: BoxFit.cover, 
+              fit: BoxFit.cover,
             ),
           ),
 
@@ -178,10 +178,19 @@ class _TelaInicialState extends State<TelaInicial> {
               ),
               SizedBox(height: 10),
               Column(
-                children: escolaridadeList.map((e) {
+                children: escolaridadeList.asMap().entries.map((entry) {
+                  final e = entry.value;
+
                   return Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),
-                    child: ItemEscolaridade(e),
+                    child: ItemEscolaridade(
+                      e,
+                      onDelete: () {
+                        setState(() {
+                          escolaridadeList.remove(e);
+                        });
+                      },
+                    ),
                   );
                 }).toList(),
               ),
@@ -230,8 +239,9 @@ class CarrosselProjetos extends StatelessWidget {
 
 class ItemEscolaridade extends StatelessWidget {
   final Escolaridade escolaridade;
+  final VoidCallback onDelete;
 
-  ItemEscolaridade(this.escolaridade);
+  ItemEscolaridade(this.escolaridade, {required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -267,6 +277,7 @@ class ItemEscolaridade extends StatelessWidget {
             ],
           ),
         ),
+        IconButton(icon: Icon(Icons.delete), onPressed: onDelete),
       ],
     );
   }
